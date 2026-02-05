@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --app-bg: radial-gradient(circle at 0% 0%, rgba(20, 184, 166, 0.18), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(249, 115, 22, 0.18), transparent 42%),
+    #f7f5ef;
+  --app-panel: rgba(255, 255, 255, 0.9);
+  --app-border: rgba(148, 163, 184, 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: #0f172a;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-surface {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  backdrop-filter: blur(14px);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-motion {
+  animation: page-in 420ms ease;
+}
