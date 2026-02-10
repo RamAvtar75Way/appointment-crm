@@ -212,7 +212,7 @@ export const ProtectedHome = () => {
             </div>
             <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
               <div
-                className="h-full rounded-full bg-emerald-500"
+                className="h-full rounded-full bg-emerald-500 transition-all duration-500"
                 style={{ width: `${overview ? overview.noShow.rate * 100 : 0}%` }}
               />
             </div>

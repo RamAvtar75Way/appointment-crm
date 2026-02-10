@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
-import { AppError } from "../../common/utils/error.js";
-import { ReminderTemplateModel, type ReminderTemplateDocument } from "./reminderTemplate.model.js";
-import type { CreateReminderTemplateBody, UpdateReminderTemplateBody } from "./reminderTemplate.schema.js";
+import { AppError } from "../../../common/utils/error.js";
+import { ReminderTemplateModel, type ReminderTemplateDocument } from "../reminderTemplate.model.js";
+import type { CreateReminderTemplateBody, UpdateReminderTemplateBody } from "../reminderTemplate.schema.js";
 import type { ReminderTemplateDTO, ReminderType } from "shared-types";
 
 const mapTemplate = (template: ReminderTemplateDocument): ReminderTemplateDTO => ({

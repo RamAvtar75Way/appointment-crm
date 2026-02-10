@@ -29,7 +29,7 @@ const recurringRuleSchema = new Schema<RecurringRule>(
     count: { type: Number, required: false, default: null },
     until: { type: Date, required: false, default: null }
   },
-  subSchemaOptions as any
+  subSchemaOptions
 );
 
 const recurringSeriesSchema = new Schema<RecurringSeries>(
@@ -41,7 +41,7 @@ const recurringSeriesSchema = new Schema<RecurringSeries>(
     nextRunAt: { type: Date, required: true },
     isActive: { type: Boolean, required: true, default: true }
   },
-  buildSchemaOptions("recurring_series") as any
+  buildSchemaOptions("recurring_series")
 );
 
 recurringSeriesSchema.index({ nextRunAt: 1 });

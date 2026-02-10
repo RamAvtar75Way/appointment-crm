@@ -1,14 +1,14 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
 import {
   createStaffSchema,
   paginationQuerySchema,
   updateStaffSchema,
   type CreateStaffBody,
   type UpdateStaffBody
-} from "./staff.schema.js";
-import { staffService } from "./staff.service.js";
+} from "../staff.schema.js";
+import { staffService } from "../services/staff.service.js";
 import type { StaffDTO } from "shared-types";
 
 const parseId = (value: unknown): string => {

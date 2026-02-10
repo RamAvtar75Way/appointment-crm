@@ -1,8 +1,8 @@
-import { AppointmentModel, type AppointmentDocument } from "./appointment.model.js";
+import { AppointmentModel, type AppointmentDocument } from "../appointment.model.js";
 import type { RecurrenceRuleDTO } from "shared-types";
 import { Types } from "mongoose";
-import { detectConflicts } from "./appointment.conflicts.js";
-import { scheduleRemindersForAppointment } from "../reminders/reminder.scheduler.js";
+import { detectConflicts } from "../appointment.conflicts.js";
+import { scheduleRemindersForAppointment } from "../../reminders/reminder.scheduler.js";
 
 const HORIZON_DAYS = 90;
 const MAX_OCCURRENCES = 200;

@@ -32,7 +32,7 @@ export const axiosBaseQuery = (): BaseQueryFn<
         return {
           error: {
             status: result.status,
-            data: result.data as any
+            data: result.data as unknown as { message: string } | ApiErrorPayload
           }
         };
       }

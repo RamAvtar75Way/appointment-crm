@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
 import {
   cancelAppointmentSchema,
   createAppointmentSchema,
@@ -11,8 +11,8 @@ import {
   type CreateAppointmentBody,
   type RescheduleAppointmentBody,
   type UpdateAppointmentBody
-} from "./appointment.schema.js";
-import { appointmentService } from "./appointment.service.js";
+} from "../appointment.schema.js";
+import { appointmentService } from "../services/appointment.service.js";
 import type { AppointmentDTO } from "shared-types";
 
 const parseId = (value: unknown): string => {

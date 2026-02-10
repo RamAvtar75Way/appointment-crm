@@ -28,7 +28,7 @@ const customerNoteSchema = new Schema<CustomerNote>(
     body: { type: String, required: true, trim: true },
     createdBy: { type: Schema.Types.ObjectId, required: true, ref: "User" }
   },
-  subSchemaOptions as any
+  subSchemaOptions
 );
 
 const customerSchema = new Schema<Customer>(
@@ -43,7 +43,7 @@ const customerSchema = new Schema<Customer>(
     isActive: { type: Boolean, required: true, default: true },
     notes: { type: [customerNoteSchema], default: [] }
   },
-  buildSchemaOptions("customers") as any
+  buildSchemaOptions("customers")
 );
 
 customerSchema.index({ email: 1 });

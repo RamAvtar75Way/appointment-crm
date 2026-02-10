@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { reminderTemplateController } from "./reminderTemplate.controller.js";
+import { reminderTemplateController } from "./controllers/reminderTemplate.controller.js";
 
 export const reminderTemplateRouter = Router();
 

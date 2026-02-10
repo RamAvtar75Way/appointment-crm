@@ -6,7 +6,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   TextField,
   Typography
@@ -17,6 +16,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import { Link } from "react-router-dom";
 import { useDeleteStaffMutation, useListStaffQuery } from "../../api/staffApi";
 import { PaginationControls } from "../../components/common/PaginationControls";
+import { TableHeader } from "../../components/common/TableHeader";
 
 const PAGE_SIZE = 10;
 
@@ -65,14 +65,14 @@ export const StaffListPage = () => {
 
       <Paper className="overflow-hidden">
         <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Role</TableCell>
-              <TableCell>Email</TableCell>
-              <TableCell align="right">Actions</TableCell>
-            </TableRow>
-          </TableHead>
+          <TableHeader
+            headers={[
+              "Name",
+              "Role",
+              "Email",
+              { id: "actions", label: "Actions", align: "right" }
+            ]}
+          />
           <TableBody>
             {data?.items.map((staff) => (
               <TableRow key={staff.id}>

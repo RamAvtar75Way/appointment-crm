@@ -48,7 +48,7 @@ const appointmentSchema = new Schema<Appointment>(
     cancelledReason: { type: String, required: false, default: null, trim: true },
     createdBy: { type: Schema.Types.ObjectId, required: true, ref: "User" }
   },
-  buildSchemaOptions("appointments") as any
+  buildSchemaOptions("appointments")
 );
 
 appointmentSchema.index({ customerId: 1 });

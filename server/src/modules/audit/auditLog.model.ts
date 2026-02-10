@@ -19,7 +19,7 @@ const auditLogSchema = new Schema<AuditLog>(
     entityId: { type: Schema.Types.ObjectId, required: true },
     metadata: { type: Schema.Types.Mixed, required: true, default: {} }
   },
-  buildSchemaOptions("audit_logs") as any
+  buildSchemaOptions("audit_logs")
 );
 
 auditLogSchema.index({ entityType: 1, entityId: 1 });

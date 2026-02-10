@@ -1,13 +1,13 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
 import {
   createReminderTemplateSchema,
   updateReminderTemplateSchema,
   type CreateReminderTemplateBody,
   type UpdateReminderTemplateBody
-} from "./reminderTemplate.schema.js";
-import { reminderTemplateService } from "./reminderTemplate.service.js";
+} from "../reminderTemplate.schema.js";
+import { reminderTemplateService } from "../services/reminderTemplate.service.js";
 import type { ReminderTemplateDTO } from "shared-types";
 
 const parseId = (value: unknown): string => {

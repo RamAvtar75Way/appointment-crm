@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
-import { paginationQuerySchema, updateFollowupSchema, type UpdateFollowupBody } from "./followup.schema.js";
-import { followupService } from "./followup.service.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
+import { paginationQuerySchema, updateFollowupSchema, type UpdateFollowupBody } from "../followup.schema.js";
+import { followupService } from "../services/followup.service.js";
 import type { FollowupDTO } from "shared-types";
 
 const parseId = (value: unknown): string => {

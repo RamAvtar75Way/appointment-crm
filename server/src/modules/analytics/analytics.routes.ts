@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { analyticsController } from "./analytics.controller.js";
+import { analyticsController } from "./controllers/analytics.controller.js";
 
 export const analyticsRouter = Router();
 

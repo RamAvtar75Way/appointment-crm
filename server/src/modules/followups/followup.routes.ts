@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { followupController } from "./followup.controller.js";
+import { followupController } from "./controllers/followup.controller.js";
 
 export const followupRouter = Router();
 

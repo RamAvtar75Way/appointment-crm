@@ -6,6 +6,7 @@ import type {
   UpdateAppointmentDTO
 } from "shared-types";
 import { axiosBaseQuery } from "./baseQuery";
+import { providesListTags } from "./utils";
 
 type AppointmentListResponse = {
   items: AppointmentDTO[];
@@ -33,16 +34,7 @@ export const appointmentsApi = createApi({
         method: "GET",
         params: { page, limit, staffId }
       }),
-      providesTags: (result) =>
-        result
-          ? [
-              { type: "Appointments", id: "LIST" },
-              ...result.items.map((appointment) => ({
-                type: "Appointment" as const,
-                id: appointment.id
-              }))
-            ]
-          : [{ type: "Appointments", id: "LIST" }]
+      providesTags: (result) => providesListTags(result, "Appointments", "LIST")
     }),
     getAppointment: builder.query<AppointmentResponse, string>({
       query: (id) => ({

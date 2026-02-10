@@ -6,7 +6,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   TextField,
   Typography
@@ -17,6 +16,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import { Link } from "react-router-dom";
 import { useDeleteCustomerMutation, useListCustomersQuery } from "../../api/customersApi";
 import { PaginationControls } from "../../components/common/PaginationControls";
+import { TableHeader } from "../../components/common/TableHeader";
 
 const PAGE_SIZE = 10;
 
@@ -65,15 +65,15 @@ export const CustomersListPage = () => {
 
       <Paper className="overflow-hidden">
         <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Email</TableCell>
-              <TableCell>Phone</TableCell>
-              <TableCell>Company</TableCell>
-              <TableCell align="right">Actions</TableCell>
-            </TableRow>
-          </TableHead>
+          <TableHeader
+            headers={[
+              "Name",
+              "Email",
+              "Phone",
+              "Company",
+              { id: "actions", label: "Actions", align: "right" }
+            ]}
+          />
           <TableBody>
             {data?.items.map((customer) => (
               <TableRow key={customer.id}>

@@ -21,11 +21,16 @@ const buildCorsOrigin = () => {
   return env.CORS_ORIGIN.split(",").map((origin) => origin.trim());
 };
 
+import { limiter } from "./common/middleware/rateLimiter.js";
+
+// ... imports
+
 export const createApp = () => {
   const app = express();
 
   app.use(helmet());
   app.use(cors({ origin: buildCorsOrigin(), credentials: true }));
+  app.use(limiter);
   app.use(express.json());
   app.use(cookieParser());
 

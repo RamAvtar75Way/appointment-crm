@@ -18,6 +18,13 @@ const defaultValues: CustomerFormValues = {
   company: ""
 };
 
+const formFields = [
+  { name: "name", label: "Name", type: "text" },
+  { name: "email", label: "Email", type: "email" },
+  { name: "phone", label: "Phone", type: "text" },
+  { name: "company", label: "Company", type: "text" }
+] as const;
+
 export const CustomerForm = ({
   title,
   initialValues,
@@ -46,12 +53,7 @@ export const CustomerForm = ({
         {title}
       </Typography>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        {[
-          { name: "name", label: "Name", type: "text" },
-          { name: "email", label: "Email", type: "email" },
-          { name: "phone", label: "Phone", type: "text" },
-          { name: "company", label: "Company", type: "text" }
-        ].map((field) => (
+        {formFields.map((field) => (
           <TextField
             key={field.name}
             label={field.label}

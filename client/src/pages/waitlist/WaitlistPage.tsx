@@ -7,7 +7,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   Typography
 } from "@mui/material";
@@ -25,6 +24,7 @@ import {
   useUpdateWaitlistMutation
 } from "../../api/waitlistApi";
 import type { WaitlistStatus } from "shared-types";
+import { TableHeader } from "../../components/common/TableHeader";
 
 const PAGE_SIZE = 10;
 
@@ -137,17 +137,17 @@ export const WaitlistPage = () => {
 
       <Paper className="overflow-hidden">
         <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Customer</TableCell>
-              <TableCell>Staff</TableCell>
-              <TableCell>Window</TableCell>
-              <TableCell>Type</TableCell>
-              <TableCell>Priority</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell align="right">Actions</TableCell>
-            </TableRow>
-          </TableHead>
+          <TableHeader
+            headers={[
+              "Customer",
+              "Staff",
+              "Window",
+              "Type",
+              "Priority",
+              "Status",
+              { id: "actions", label: "Actions", align: "right" }
+            ]}
+          />
           <TableBody>
             {entries.map((entry) => (
               <TableRow key={entry.id}>

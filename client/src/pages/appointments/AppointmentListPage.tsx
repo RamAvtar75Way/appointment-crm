@@ -5,7 +5,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   Typography
 } from "@mui/material";
@@ -23,6 +22,7 @@ import { useMemo, useState } from "react";
 import { CancelAppointmentModal } from "../../components/appointments/CancelAppointmentModal";
 import { RescheduleAppointmentModal } from "../../components/appointments/RescheduleAppointmentModal";
 import { PaginationControls } from "../../components/common/PaginationControls";
+import { TableHeader } from "../../components/common/TableHeader";
 
 const PAGE_SIZE = 10;
 
@@ -74,16 +74,16 @@ export const AppointmentListPage = () => {
 
       <Paper className="overflow-hidden">
         <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Customer</TableCell>
-              <TableCell>Staff</TableCell>
-              <TableCell>Start</TableCell>
-              <TableCell>End</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell align="right">Actions</TableCell>
-            </TableRow>
-          </TableHead>
+          <TableHeader
+            headers={[
+              "Customer",
+              "Staff",
+              "Start",
+              "End",
+              "Status",
+              { id: "actions", label: "Actions", align: "right" }
+            ]}
+          />
           <TableBody>
             {rows.map((appointment) => (
               <TableRow key={appointment.id}>

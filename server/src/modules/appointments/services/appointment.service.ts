@@ -1,13 +1,13 @@
 import { Types } from "mongoose";
-import { AppError } from "../../common/utils/error.js";
-import { AppointmentModel, type AppointmentDocument } from "./appointment.model.js";
-import type { CreateAppointmentBody, UpdateAppointmentBody } from "./appointment.schema.js";
+import { AppError } from "../../../common/utils/error.js";
+import { AppointmentModel, type AppointmentDocument } from "../appointment.model.js";
+import type { CreateAppointmentBody, UpdateAppointmentBody } from "../appointment.schema.js";
 import type { AppointmentDTO } from "shared-types";
-import { cancelRemindersForAppointment, scheduleRemindersForAppointment } from "../reminders/reminder.scheduler.js";
-import { detectConflicts } from "./appointment.conflicts.js";
-import { rescheduleAppointment } from "./appointment.reschedule.js";
-import { waitlistService } from "../waitlist/waitlist.service.js";
-import { followupService } from "../followups/followup.service.js";
+import { cancelRemindersForAppointment, scheduleRemindersForAppointment } from "../../reminders/reminder.scheduler.js";
+import { detectConflicts } from "../appointment.conflicts.js";
+import { rescheduleAppointment } from "../appointment.reschedule.js";
+import { waitlistService } from "../../waitlist/services/waitlist.service.js";
+import { followupService } from "../../followups/services/followup.service.js";
 
 type PaginationResult = {
   items: AppointmentDTO[];

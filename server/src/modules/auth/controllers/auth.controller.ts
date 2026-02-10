@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import { env } from "../../common/config/env.js";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
-import { authService } from "./auth.service.js";
+import { env } from "../../../common/config/env.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
+import { authService } from "../services/auth.service.js";
 import {
   googleCallbackQuerySchema,
   loginBodySchema,
@@ -13,8 +13,8 @@ import {
   type OtpRequestBody,
   type OtpVerifyBody,
   type SignupBody
-} from "./auth.schema.js";
-import type { UserSafeDto } from "./auth.types.js";
+} from "../auth.schema.js";
+import type { UserSafeDto } from "../auth.types.js";
 
 const REFRESH_COOKIE_NAME = "refresh_token";
 

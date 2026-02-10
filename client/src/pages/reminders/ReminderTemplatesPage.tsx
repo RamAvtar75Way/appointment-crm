@@ -5,7 +5,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   Typography
 } from "@mui/material";
@@ -13,6 +12,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import { Link } from "react-router-dom";
 import { useDeleteTemplateMutation, useListTemplatesQuery } from "../../api/remindersApi";
+import { TableHeader } from "../../components/common/TableHeader";
 
 export const ReminderTemplatesPage = () => {
   const { data } = useListTemplatesQuery();
@@ -38,15 +38,15 @@ export const ReminderTemplatesPage = () => {
 
       <Paper className="overflow-hidden">
         <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell>Type</TableCell>
-              <TableCell>Subject</TableCell>
-              <TableCell>Active</TableCell>
-              <TableCell align="right">Actions</TableCell>
-            </TableRow>
-          </TableHead>
+          <TableHeader
+            headers={[
+              "Name",
+              "Type",
+              "Subject",
+              "Active",
+              { id: "actions", label: "Actions", align: "right" }
+            ]}
+          />
           <TableBody>
             {data?.templates.map((template) => (
               <TableRow key={template.id}>

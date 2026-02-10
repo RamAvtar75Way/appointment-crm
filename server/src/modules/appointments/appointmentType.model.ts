@@ -19,7 +19,7 @@ const appointmentTypeSchema = new Schema<AppointmentType>(
     color: { type: String, required: true, trim: true },
     isActive: { type: Boolean, required: true, default: true }
   },
-  buildSchemaOptions("appointment_types") as any
+  buildSchemaOptions("appointment_types")
 );
 
 appointmentTypeSchema.index({ name: 1 }, { unique: true });

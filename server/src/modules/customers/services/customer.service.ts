@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
-import { AppError } from "../../common/utils/error.js";
-import { CustomerModel, type CustomerDocument, type CustomerNoteDocument } from "./customer.model.js";
-import type { CreateCustomerBody, UpdateCustomerBody } from "./customer.schema.js";
+import { AppError } from "../../../common/utils/error.js";
+import { CustomerModel, type CustomerDocument, type CustomerNoteDocument } from "../customer.model.js";
+import type { CreateCustomerBody, UpdateCustomerBody } from "../customer.schema.js";
 import type { CustomerDTO, CustomerNoteDTO } from "shared-types";
 
 type PaginationResult = {

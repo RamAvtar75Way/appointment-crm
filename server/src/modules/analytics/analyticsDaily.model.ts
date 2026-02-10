@@ -21,7 +21,7 @@ const analyticsDailySchema = new Schema<AnalyticsDailySnapshot>(
     noShowAppointments: { type: Number, required: true, default: 0 },
     revenueTotal: { type: Number, required: true, default: 0 }
   },
-  buildSchemaOptions("analytics_daily") as any
+  buildSchemaOptions("analytics_daily")
 );
 
 analyticsDailySchema.index({ date: 1 }, { unique: true });

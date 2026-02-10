@@ -1,7 +1,7 @@
-import { createTheme } from "@mui/material/styles";
+import { createTheme, type Shadows } from "@mui/material/styles";
 
 const baseShadow = "0 18px 40px rgba(15, 23, 42, 0.08)";
-const shadows = Array.from({ length: 25 }, (_, index) => (index === 0 ? "none" : baseShadow));
+const shadows = Array.from({ length: 25 }, (_, index) => (index === 0 ? "none" : baseShadow)) as Shadows;
 
 const theme = createTheme({
   palette: {
@@ -45,7 +45,7 @@ const theme = createTheme({
   shape: {
     borderRadius: 16
   },
-  shadows: shadows as any,
+  shadows: shadows,
   components: {
     MuiPaper: {
       styleOverrides: {

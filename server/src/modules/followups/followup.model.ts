@@ -29,7 +29,7 @@ const followupTaskSchema = new Schema<FollowupTask>(
     taskType: { type: String, required: true, enum: FOLLOWUP_TASK_TYPES },
     notes: { type: String, required: true, trim: true }
   },
-  buildSchemaOptions("followups") as any
+  buildSchemaOptions("followups")
 );
 
 followupTaskSchema.index({ assignedTo: 1, dueAt: 1 });

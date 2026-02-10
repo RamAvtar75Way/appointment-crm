@@ -6,7 +6,7 @@ import { AppointmentModel } from "../appointments/appointment.model.js";
 import { AppointmentTypeModel } from "../appointments/appointmentType.model.js";
 import { CustomerModel } from "../customers/customer.model.js";
 import { StaffModel } from "../staff/staff.model.js";
-import { reminderTemplateService } from "./reminderTemplate.service.js";
+import { reminderTemplateService } from "./services/reminderTemplate.service.js";
 import { sendReminderEmail } from "./reminder.mailer.js";
 import type { ReminderJobData } from "./reminder.queue.js";
 

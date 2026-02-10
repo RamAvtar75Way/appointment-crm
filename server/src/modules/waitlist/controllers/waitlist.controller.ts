@@ -1,14 +1,14 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
 import {
   createWaitlistSchema,
   paginationQuerySchema,
   updateWaitlistSchema,
   type CreateWaitlistBody,
   type UpdateWaitlistBody
-} from "./waitlist.schema.js";
-import { waitlistService } from "./waitlist.service.js";
+} from "../waitlist.schema.js";
+import { waitlistService } from "../services/waitlist.service.js";
 import type { WaitlistDTO } from "shared-types";
 
 const parseId = (value: unknown): string => {

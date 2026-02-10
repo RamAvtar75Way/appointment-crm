@@ -1,5 +1,5 @@
-import { AppError } from "../../common/utils/error.js";
-import { AppointmentModel } from "../appointments/appointment.model.js";
+import { AppError } from "../../../common/utils/error.js";
+import { AppointmentModel } from "../../appointments/appointment.model.js";
 import type { AnalyticsOverviewDTO, StaffMetricDTO } from "shared-types";
 import { Types } from "mongoose";
 

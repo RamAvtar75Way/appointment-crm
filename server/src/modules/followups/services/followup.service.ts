@@ -1,10 +1,10 @@
 import { Types } from "mongoose";
-import { AppError } from "../../common/utils/error.js";
-import { FollowupModel, type FollowupTaskDocument } from "./followup.model.js";
-import type { PaginationQuery, UpdateFollowupBody } from "./followup.schema.js";
+import { AppError } from "../../../common/utils/error.js";
+import { FollowupModel, type FollowupTaskDocument } from "../followup.model.js";
+import type { PaginationQuery, UpdateFollowupBody } from "../followup.schema.js";
 import type { FollowupDTO } from "shared-types";
-import { scheduleFollowupReminder, removeFollowupReminder } from "./followup.queue.js";
-import { AppointmentModel } from "../appointments/appointment.model.js";
+import { scheduleFollowupReminder, removeFollowupReminder } from "../followup.queue.js";
+import { AppointmentModel } from "../../appointments/appointment.model.js";
 
 const DEFAULT_DUE_HOURS = 24;
 

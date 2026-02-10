@@ -28,7 +28,7 @@ const userSchema = new Schema<User>(
     lastLoginAt: { type: Date, required: false, default: null },
     isActive: { type: Boolean, required: true, default: true }
   },
-  buildSchemaOptions("users") as any
+  buildSchemaOptions("users")
 );
 
 userSchema.index({ email: 1 }, { unique: true });

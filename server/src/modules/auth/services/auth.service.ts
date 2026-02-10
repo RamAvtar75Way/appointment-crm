@@ -2,11 +2,11 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { randomUUID } from "node:crypto";
 import { OAuth2Client } from "google-auth-library";
-import { env } from "../../common/config/env.js";
-import { redis } from "../../common/db/redis.js";
-import { AppError } from "../../common/utils/error.js";
-import { UserModel, type UserDocument } from "./auth.model.js";
-import { sendOtpEmail } from "./auth.mailer.js";
+import { env } from "../../../common/config/env.js";
+import { redis } from "../../../common/db/redis.js";
+import { AppError } from "../../../common/utils/error.js";
+import { UserModel, type UserDocument } from "../auth.model.js";
+import { sendOtpEmail } from "../auth.mailer.js";
 import type {
   AccessTokenPayload,
   AuthSession,
@@ -14,7 +14,7 @@ import type {
   RefreshTokenPayload,
   UserRole,
   UserSafeDto
-} from "./auth.types.js";
+} from "../auth.types.js";
 
 const ACCESS_TOKEN_TTL_SECONDS = env.ACCESS_TOKEN_TTL_MINUTES * 60;
 const REFRESH_TOKEN_TTL_SECONDS = env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60;

@@ -24,7 +24,7 @@ const waitlistSchema = new Schema<WaitlistEntry>(
     priority: { type: Number, required: true, default: 0 },
     status: { type: String, required: true, enum: WAITLIST_STATUSES, default: "active" }
   },
-  buildSchemaOptions("waitlist_entries") as any
+  buildSchemaOptions("waitlist_entries")
 );
 
 waitlistSchema.index({ status: 1 });

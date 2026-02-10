@@ -22,7 +22,7 @@ const reminderTemplateSchema = new Schema<ReminderTemplate>(
     variables: { type: [String], default: [] },
     isActive: { type: Boolean, required: true, default: true }
   },
-  buildSchemaOptions("reminder_templates") as any
+  buildSchemaOptions("reminder_templates")
 );
 
 reminderTemplateSchema.index({ name: 1 }, { unique: true });

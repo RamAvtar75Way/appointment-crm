@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { AppError } from "../../common/utils/error.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { AppError } from "../../../common/utils/error.js";
 import {
   addNoteSchema,
   createCustomerSchema,
@@ -9,8 +9,8 @@ import {
   type AddNoteBody,
   type CreateCustomerBody,
   type UpdateCustomerBody
-} from "./customer.schema.js";
-import { customerService } from "./customer.service.js";
+} from "../customer.schema.js";
+import { customerService } from "../services/customer.service.js";
 import type { CustomerDTO } from "shared-types";
 
 const parseId = (value: unknown): string => {

@@ -1,6 +1,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { CreateCustomerDTO, CustomerDTO, UpdateCustomerDTO } from "shared-types";
 import { axiosBaseQuery } from "./baseQuery";
+import { providesListTags } from "./utils";
 
 type CustomersListResponse = {
   items: CustomerDTO[];
@@ -38,13 +39,7 @@ export const customersApi = createApi({
         method: "GET",
         params: { page, limit, search }
       }),
-      providesTags: (result) =>
-        result
-          ? [
-              { type: "Customers", id: "LIST" },
-              ...result.items.map((customer) => ({ type: "Customer" as const, id: customer.id }))
-            ]
-          : [{ type: "Customers", id: "LIST" }]
+      providesTags: (result) => providesListTags(result, "Customers", "LIST")
     }),
     getCustomer: builder.query<CustomerResponse, string>({
       query: (id) => ({

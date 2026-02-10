@@ -24,7 +24,7 @@ const staffAvailabilitySchema = new Schema<StaffAvailability>(
     endMinutes: { type: Number, required: true },
     appointmentTypes: { type: [Schema.Types.ObjectId], ref: "AppointmentType", default: [] }
   },
-  { _id: false, ...subSchemaOptions } as any
+  { _id: false, ...subSchemaOptions }
 );
 
 const staffProfileSchema = new Schema<StaffProfile>(
@@ -34,7 +34,7 @@ const staffProfileSchema = new Schema<StaffProfile>(
     timezone: { type: String, required: true },
     availability: { type: [staffAvailabilitySchema], default: [] }
   },
-  buildSchemaOptions("staff_profiles") as any
+  buildSchemaOptions("staff_profiles")
 );
 
 staffProfileSchema.index({ userId: 1 }, { unique: true });

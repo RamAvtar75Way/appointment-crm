@@ -31,7 +31,7 @@ const reminderLogSchema = new Schema<ReminderLog>(
     status: { type: String, required: true, enum: REMINDER_LOG_STATUSES, default: "pending" },
     errorMessage: { type: String, required: false, default: null }
   },
-  buildSchemaOptions("reminder_logs") as any
+  buildSchemaOptions("reminder_logs")
 );
 
 reminderLogSchema.index({ scheduledFor: 1 });

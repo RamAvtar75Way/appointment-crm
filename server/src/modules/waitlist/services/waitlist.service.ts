@@ -1,11 +1,11 @@
 import { Types } from "mongoose";
-import { AppError } from "../../common/utils/error.js";
-import { AppointmentModel } from "../appointments/appointment.model.js";
-import { detectConflicts } from "../appointments/appointment.conflicts.js";
-import { scheduleRemindersForAppointment } from "../reminders/reminder.scheduler.js";
-import { enqueueWaitlistNotification } from "./waitlist.queue.js";
-import { WaitlistModel, type WaitlistDocument } from "./waitlist.model.js";
-import type { CreateWaitlistBody, UpdateWaitlistBody } from "./waitlist.schema.js";
+import { AppError } from "../../../common/utils/error.js";
+import { AppointmentModel } from "../../appointments/appointment.model.js";
+import { detectConflicts } from "../../appointments/appointment.conflicts.js";
+import { scheduleRemindersForAppointment } from "../../reminders/reminder.scheduler.js";
+import { enqueueWaitlistNotification } from "../waitlist.queue.js";
+import { WaitlistModel, type WaitlistDocument } from "../waitlist.model.js";
+import type { CreateWaitlistBody, UpdateWaitlistBody } from "../waitlist.schema.js";
 import type { WaitlistDTO, WaitlistStatus } from "shared-types";
 
 const mapWaitlist = (entry: WaitlistDocument): WaitlistDTO => ({

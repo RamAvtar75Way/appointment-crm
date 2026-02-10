@@ -7,7 +7,6 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   Typography
 } from "@mui/material";
@@ -18,6 +17,7 @@ import { useListStaffQuery } from "../../api/staffApi";
 import { useListFollowupsQuery, useUpdateFollowupMutation } from "../../api/followupsApi";
 import { PaginationControls } from "../../components/common/PaginationControls";
 import type { FollowupStatus } from "shared-types";
+import { TableHeader } from "../../components/common/TableHeader";
 
 const PAGE_SIZE = 10;
 
@@ -88,15 +88,15 @@ export const FollowupsDashboardPage = () => {
 
       <Paper className="overflow-hidden">
         <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell>Customer</TableCell>
-              <TableCell>Assignee</TableCell>
-              <TableCell>Due</TableCell>
-              <TableCell>Status</TableCell>
-              <TableCell align="right">Actions</TableCell>
-            </TableRow>
-          </TableHead>
+          <TableHeader
+            headers={[
+              "Customer",
+              "Assignee",
+              "Due",
+              "Status",
+              { id: "actions", label: "Actions", align: "right" }
+            ]}
+          />
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.id}>

@@ -46,12 +46,12 @@ export const StaffFormPage = () => {
     };
 
     if (isEdit && id) {
-      const response = await updateStaff({ id, data: { ...payload, role: values.role as any } }).unwrap();
+      const response = await updateStaff({ id, data: { ...payload, role: values.role } }).unwrap();
       navigate(`/staff/${response.staff.id}`, { replace: true });
       return;
     }
 
-    const response = await createStaff({ ...payload, role: values.role as any, password: values.password || "" }).unwrap();
+    const response = await createStaff({ ...payload, role: values.role, password: values.password || "" }).unwrap();
     navigate(`/staff/${response.staff.id}`, { replace: true });
   };
 

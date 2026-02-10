@@ -1,10 +1,10 @@
 import { Types } from "mongoose";
 import bcrypt from "bcrypt";
-import { AppError } from "../../common/utils/error.js";
-import { env } from "../../common/config/env.js";
-import { UserModel, type UserDocument } from "../auth/auth.model.js";
-import { StaffModel, type StaffProfileDocument, type StaffAvailability } from "./staff.model.js";
-import type { CreateStaffBody, UpdateStaffBody } from "./staff.schema.js";
+import { AppError } from "../../../common/utils/error.js";
+import { env } from "../../../common/config/env.js";
+import { UserModel, type UserDocument } from "../../auth/auth.model.js";
+import { StaffModel, type StaffProfileDocument, type StaffAvailability } from "../staff.model.js";
+import type { CreateStaffBody, UpdateStaffBody } from "../staff.schema.js";
 import type { StaffAvailabilityDTO, StaffDTO } from "shared-types";
 
 type PaginationResult = {

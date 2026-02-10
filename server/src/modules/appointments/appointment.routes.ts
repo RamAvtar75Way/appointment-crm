@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { appointmentController } from "./appointment.controller.js";
+import { appointmentController } from "./controllers/appointment.controller.js";
 
 export const appointmentRouter = Router();
 

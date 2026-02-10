@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import type { ApiSuccess } from "../../common/types/http.js";
-import { analyticsService } from "./analytics.service.js";
+import type { ApiSuccess } from "../../../common/types/http.js";
+import { analyticsService } from "../services/analytics.service.js";
 import type { AnalyticsOverviewDTO } from "shared-types";
 
 export const analyticsController = {

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { waitlistController } from "./waitlist.controller.js";
+import { waitlistController } from "./controllers/waitlist.controller.js";
 
 export const waitlistRouter = Router();
 

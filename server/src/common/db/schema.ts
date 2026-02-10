@@ -13,12 +13,12 @@ export const baseSchemaOptions: SchemaOptions = {
   }
 };
 
-export const buildSchemaOptions = (collection: string): SchemaOptions => ({
+export const buildSchemaOptions = (collection: string): SchemaOptions<any> => ({
   ...baseSchemaOptions,
   collection
 });
 
-export const subSchemaOptions: SchemaOptions = {
+export const subSchemaOptions: SchemaOptions<any> = {
   timestamps: true,
   versionKey: false,
   toJSON: {

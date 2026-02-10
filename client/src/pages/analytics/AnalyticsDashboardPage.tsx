@@ -6,13 +6,13 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableHead,
   TableRow,
   TextField,
   Typography
 } from "@mui/material";
 import { useGetOverviewQuery } from "../../api/analyticsApi";
 import { useListStaffQuery } from "../../api/staffApi";
+import { TableHeader } from "../../components/common/TableHeader";
 
 const formatCurrency = (value: number): string => {
   return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(value);
@@ -170,16 +170,16 @@ export const AnalyticsDashboardPage = () => {
             Staff metrics
           </Typography>
           <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell>Staff</TableCell>
-                <TableCell>Total</TableCell>
-                <TableCell>Completed</TableCell>
-                <TableCell>Cancelled</TableCell>
-                <TableCell>Revenue</TableCell>
-                <TableCell>No-show rate</TableCell>
-              </TableRow>
-            </TableHead>
+            <TableHeader
+              headers={[
+                "Staff",
+                "Total",
+                "Completed",
+                "Cancelled",
+                "Revenue",
+                "No-show rate"
+              ]}
+            />
             <TableBody>
               {overview?.staffMetrics.map((metric: { staffId: string; total: number; completed: number; cancelled: number; revenue: number; noShowRate: number }) => (
                 <TableRow key={metric.staffId}>
